@@ -1,4 +1,6 @@
-# DeepBide-RedSocket 0.5.2
+# Historical parent: DeepBide-RedSocket 0.5.2 (CP2.5 only)
+
+This is retained evidence for the original stable parent, not qualification or installation instructions for 0.5.3-rc.1. See CP251-CANDIDATE.md.
 
 **Stable release.** Windows x64. This is a maintained
 fork of RedSocket, not a new wire protocol or an official endorsement.

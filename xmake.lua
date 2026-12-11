@@ -4,7 +4,7 @@ add_rules("mode.debug", "mode.release")
 set_policy("build.ccache", false)
 set_policy("package.requires_lock", true)
 
-set_config("redsocket_version", "0.5.2-rc.3")
+set_config("redsocket_version", "0.5.3-rc.1")
 
 option("running_diagnostics")
     set_default(false)

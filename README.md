@@ -2,9 +2,7 @@
 
 An independently usable TCP client mod for Cyberpunk 2077, maintained by
 DeepBide from Louis Poirier's MIT-licensed RedSocket v0.5.0.
-Version **0.5.2** — stable release for Windows x64,
-with scoped in-game validation on Cyberpunk 2077 2.5.
-See the tested pairing and limitations in [RELEASE.md](RELEASE.md).
+Version **0.5.3-rc.1** — experimental prerelease for Cyberpunk 2077 2.51, Windows x64. Scoped native gameplay and shutdown validation; not a stable release. See CP251-CANDIDATE.md; RELEASE.md records the historical 0.5.2 parent.
 
 ## Acknowledgments
 
@@ -108,7 +106,7 @@ Connect, and call Socket.Destroy when finished.
 
 ## Build and validation
 
-See [RELEASE.md](RELEASE.md) for exact requirements, installation, rollback
+See [CP251-CANDIDATE.md](CP251-CANDIDATE.md) for 2.51 requirements, installation, rollback
 and qualification boundaries; [CHANGELOG.md](CHANGELOG.md) for changes;
 and [BUILD.md](BUILD.md) for pinned source dependencies and a separate
 build directory. The build has no installer hook. Use the matching release
@@ -123,4 +121,4 @@ MIT, with the original copyright (c) 2025 Louis Poirier preserved, and
 copyright (c) 2026 DeepBide for our modifications. See [LICENSE](LICENSE).
 Other components retain their own licenses and authorship.
 
-The stable distribution retains the byte-identical 0.5.2-rc.3 runtime build, API token and startup identity. These refer to the exact binary and bridges, not the distribution channel.
+The historical 0.5.2 stable distribution retains the byte-identical 0.5.2-rc.3 runtime build, API token and startup identity. These refer to the exact binary and bridges, not the distribution channel.

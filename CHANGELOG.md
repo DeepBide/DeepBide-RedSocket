@@ -1,5 +1,11 @@
 # DeepBide-RedSocket changelog
 
+## 0.5.3-rc.1 — 2026-12-12 (experimental prerelease)
+
+- Update the native SDK and executable compatibility to Cyberpunk 2.51; retain transport and bridges.
+- Scoped native gameplay transport and ordinary shutdown verified with CET 1.39.0 and RED4ext f4e4ea7.
+- Keep the 2.5 stable release available. See CP251-CANDIDATE.md for exact dependencies and limits.
+
 ## 0.5.2 — 2026-11-26 (stable)
 
 - Stable distribution with byte-identical RC3 binary, bridges and build inputs.

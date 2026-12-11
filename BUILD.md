@@ -1,6 +1,6 @@
 # Build DeepBide-RedSocket in an isolated directory
 
-This builds the frozen 0.5.2-rc.3 runtime used for the 0.5.2 stable distribution. Windows x64,
+This builds the 0.5.3-rc.1 CP2.51 development candidate. The transport code is retained from the 0.5.2 stable distribution; native startup, transport and shutdown were validated in one scoped 2.51 session. Windows x64,
 Visual Studio 2022 C++ tools, xmake 3.1.2, Git and an independent output
 directory are needed. No installer hooks or game files are used.
 
@@ -12,8 +12,8 @@ with the exact public commits (do not use moving branches or latest tags).
 Run from the root of the standalone source tree:
 
 ```powershell
-git clone https://github.com/WopsS/RED4ext.SDK.git vendors/RED4ext.SDK
-git -C vendors/RED4ext.SDK checkout --detach 0f5eba42a4cf3a1161ad3de0b4ed6f1901ec169e
+git clone https://github.com/maximegmd/RED4ext.SDK.git vendors/RED4ext.SDK
+git -C vendors/RED4ext.SDK checkout --detach 6eea4418c3635524258d856b11399110359c1105
 git clone https://github.com/psiberx/cp2077-red-lib.git vendors/RedLib
 git -C vendors/RedLib checkout --detach 3fd71fee06834e748ea593166fb179c9c1b9191b
 git -C vendors/RED4ext.SDK rev-parse HEAD
@@ -60,7 +60,7 @@ Run it also with --external-unload for the barrier-controlled lifecycle test.
 The fault-injection hooks exist only in the dedicated test target.
 No test proves actual loader callback affinity or safe in-game unload.
 
-The packaged DLL was built with MSVC 19.44.35229.0 (toolset 14.44.35207),
+Historical 0.5.2 parent build evidence (not the new candidate): the packaged DLL was built with MSVC 19.44.35229.0 (toolset 14.44.35207),
 xmake 3.1.2, Windows x64 release, running diagnostics disabled, from the
 exact source inputs represented by build_input_sha256 in the release
 manifest. The pinned installed Asio headers (630 files) matched the

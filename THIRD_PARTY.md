@@ -14,7 +14,7 @@ a claim of affiliation, endorsement, or ownership of third-party code.
 | Component and official source | Exact pin and use | License / notice |
 | --- | --- | --- |
 | [RedSocket](https://github.com/rayshader/cp2077-red-socket) | 055420a7317cb6e318251ed168eefad10fb1ea5b; original implementation and API | MIT; Louis Poirier; LICENSE |
-| [RED4ext.SDK](https://github.com/WopsS/RED4ext.SDK) | 0f5eba42a4cf3a1161ad3de0b4ed6f1901ec169e; headers/native bindings | MIT; Octavian Dima; licenses/RED4ext.SDK-LICENSE.md |
+| [RED4ext.SDK (CET fork)](https://github.com/maximegmd/RED4ext.SDK) | 6eea4418c3635524258d856b11399110359c1105; headers/native bindings for CP2.51 candidate | MIT; Octavian Dima; licenses/RED4ext.SDK-LICENSE.md |
 | SDK's D3D12 Memory Allocator | SDK's vendored header at the above pin; retain upstream notice conservatively | MIT; Advanced Micro Devices, Inc.; licenses/RED4ext.SDK-THIRD_PARTY_LICENSES.md |
 | [RedLib](https://github.com/psiberx/cp2077-red-lib) | 3fd71fee06834e748ea593166fb179c9c1b9191b; native helper headers | MIT; Pavel Siberx; licenses/RedLib-LICENSE |
 | [nameof](https://github.com/Neargye/nameof) | RedLib's vendored header at the above pin | MIT; Daniil Goncharov; licenses/nameof-LICENSE |

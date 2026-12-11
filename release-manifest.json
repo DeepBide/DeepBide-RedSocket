@@ -1,22 +1,64 @@
 {
   "build_dependency_pins": {
     "Asio": "03ae834edbace31a96157b89bf50e5ee464e5ef9",
-    "RED4ext.SDK": "0f5eba42a4cf3a1161ad3de0b4ed6f1901ec169e",
+    "RED4ext.SDK": "6eea4418c3635524258d856b11399110359c1105",
+    "RED4ext.SDK_repository": "https://github.com/maximegmd/RED4ext.SDK",
     "RedLib": "3fd71fee06834e748ea593166fb179c9c1b9191b"
   },
-  "build_input_scope": "all source archive members except README.md, BUILD.md, RELEASE.md, THIRD_PARTY.md, CHANGELOG.md and release-manifest.json",
-  "build_input_sha256": "a7791a91fa7938d41d5ec40b026084d354a718cce7e18d86c058d8811e889437",
-  "files": {
-    "BUILD.md": "61468ebd55f3b853db829b7733235c3db587ae7d846a3e4a06a49eb490ed5e6d",
-    "CHANGELOG.md": "f4d9b4ff7915bde1fbad6153ddfafa931f19b3d7a44522876a939dc4e6c6af75",
+  "changed_parent_source_files": [
+    "BUILD.md",
+    "README.md",
+    "RELEASE.md",
+    "THIRD_PARTY.md",
+    "licenses/RED4ext.SDK-LICENSE.md",
+    "licenses/RED4ext.SDK-THIRD_PARTY_LICENSES.md",
+    "src/Version.h",
+    "xmake.lua"
+  ],
+  "dll_sha256": "9dda899ea3239c4ff89a16992f3f22c23dc6a88fbc5f6eedd56cafb178675406",
+  "file_version": "3.0.88.65183",
+  "game_version": "2.51",
+  "mod_files": {
+    "bin/x64/plugins/cyber_engine_tweaks/mods/RedSocket/RedSocket.lua": "d69471e0ecbe2631ceaecfc2368e81ecf62718b79916328889139b24a1cb8979",
+    "bin/x64/plugins/cyber_engine_tweaks/mods/RedSocket/init.lua": "8d3275c7406662afb5f35d853fbcb1f5ddb1f9f27ffcb786d451d1f63c7f688f",
+    "r6/scripts/RedSocket.reds": "47ea5cb734cbd8e5bbe4fc2c3520dd76fd7699de580506fba28a71f9f124cc86",
+    "red4ext/plugins/RedSocket/BUILD.md": "f93eb245deb52c484db6f0e984cc8eb5787eba3ae1418beb749373b5d531d389",
+    "red4ext/plugins/RedSocket/CHANGELOG.md": "8d60021f2738958fd65510cf1c785071d9734cb7e092785a1e23dda0ab4f268d",
+    "red4ext/plugins/RedSocket/CP251-CANDIDATE.md": "9eb844068199e478495c0f337d1e920f852325f7c85f882311929b8e47ac04b2",
+    "red4ext/plugins/RedSocket/LICENSE": "42e1a52da2badec717afa5541534174a72726592e17f42b0dda58ee1ff497009",
+    "red4ext/plugins/RedSocket/README.md": "32f783d68a10c4ab20bf77aed506c59a690f40dd14b11d1c021b00560f58bffd",
+    "red4ext/plugins/RedSocket/RELEASE.md": "5b8d8b50ea4705e5e3c249294cb30898eabc835f23fd77cf61518db75637ddf1",
+    "red4ext/plugins/RedSocket/RedSocket.dll": "9dda899ea3239c4ff89a16992f3f22c23dc6a88fbc5f6eedd56cafb178675406",
+    "red4ext/plugins/RedSocket/THIRD_PARTY.md": "27b802f90e2066c6a9b4fedf20e474d64b9602c2260f3038143c41f81cfaf056",
+    "red4ext/plugins/RedSocket/licenses/Asio-COPYING": "5cc69ca9afd3417ed8e58bcd9c0bb730375e9e3e92b5aaf6483b93a2837e0cac",
+    "red4ext/plugins/RedSocket/licenses/Asio-LICENSE_1_0.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
+    "red4ext/plugins/RedSocket/licenses/RED4ext.SDK-LICENSE.md": "a0b08b28ae3931a5a41a1788aac6c7a391513bfc3599272021ea5b2c1af2f6f6",
+    "red4ext/plugins/RedSocket/licenses/RED4ext.SDK-THIRD_PARTY_LICENSES.md": "9ba7f0dca34cbdcabd7ce89fa81d226478e7dce1bae0267ae6377f3f33eca49d",
+    "red4ext/plugins/RedSocket/licenses/RedLib-LICENSE": "1d100b43953216b15bee84aa5f955e3976bab63e7a30bdf90836eb091f232c47",
+    "red4ext/plugins/RedSocket/licenses/nameof-LICENSE": "e8661bfcf6fc9de4bf46fefe266e0645ba0d52bbfc9ca20cb8d65f2822602914"
+  },
+  "native_qualification": "SCOPED_ONE_SESSION",
+  "parent_source_zip_sha256": "bbfdc6cd9a498948966abf5ff6692b212bde9252792a6d2d63499d90e8e37557",
+  "product": "DeepBide-RedSocket",
+  "qualification": "NATIVE_STARTUP_GAMEPLAY_TRANSPORT_SHUTDOWN_PASS_SCOPED",
+  "runtime_dependencies": {
+    "CET_zip_sha256": "8b7e7b6c2524c17eb4feddfe7a5af48f76fd153b1a7a2fe7a0aca77cf74e2445",
+    "RED4ext_artifact_sha256": "511aa90b2ee652856e8657471f75f0be24b0f5aa82c4a95692e522a789744c17",
+    "RED4ext_commit": "f4e4ea78bce0274f9350d3096d0856809bf0eb17"
+  },
+  "scope": "EXPERIMENTAL_PRERELEASE",
+  "source_files": {
+    "BUILD.md": "f93eb245deb52c484db6f0e984cc8eb5787eba3ae1418beb749373b5d531d389",
+    "CHANGELOG.md": "8d60021f2738958fd65510cf1c785071d9734cb7e092785a1e23dda0ab4f268d",
+    "CP251-CANDIDATE.md": "9eb844068199e478495c0f337d1e920f852325f7c85f882311929b8e47ac04b2",
     "LICENSE": "42e1a52da2badec717afa5541534174a72726592e17f42b0dda58ee1ff497009",
-    "README.md": "b8a434c2b7537d4b25c03694d342922a20a870cefb2c5b70b7af2ae7b5030ecd",
-    "RELEASE.md": "b6d7f73dcf583640c4dfbc9556dab0cac50d5db3301032f6e4349d55c5b18102",
-    "THIRD_PARTY.md": "7453817e1e18ea84b2bd0e1c2babbfa8da2296772d2ec6a59aad2358c0592b4f",
+    "README.md": "32f783d68a10c4ab20bf77aed506c59a690f40dd14b11d1c021b00560f58bffd",
+    "RELEASE.md": "5b8d8b50ea4705e5e3c249294cb30898eabc835f23fd77cf61518db75637ddf1",
+    "THIRD_PARTY.md": "27b802f90e2066c6a9b4fedf20e474d64b9602c2260f3038143c41f81cfaf056",
     "licenses/Asio-COPYING": "5cc69ca9afd3417ed8e58bcd9c0bb730375e9e3e92b5aaf6483b93a2837e0cac",
     "licenses/Asio-LICENSE_1_0.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566",
-    "licenses/RED4ext.SDK-LICENSE.md": "5ca30f2a0a632d852865bd0b1a047c25e9db5d99543725324b5d378e90244d65",
-    "licenses/RED4ext.SDK-THIRD_PARTY_LICENSES.md": "d61fe633021bf0a84304db3b9b9ae3e6aa080ce19a829a4fa9841cfcd779aac7",
+    "licenses/RED4ext.SDK-LICENSE.md": "a0b08b28ae3931a5a41a1788aac6c7a391513bfc3599272021ea5b2c1af2f6f6",
+    "licenses/RED4ext.SDK-THIRD_PARTY_LICENSES.md": "9ba7f0dca34cbdcabd7ce89fa81d226478e7dce1bae0267ae6377f3f33eca49d",
     "licenses/RedLib-LICENSE": "1d100b43953216b15bee84aa5f955e3976bab63e7a30bdf90836eb091f232c47",
     "licenses/nameof-LICENSE": "e8661bfcf6fc9de4bf46fefe266e0645ba0d52bbfc9ca20cb8d65f2822602914",
     "red.config.json": "1ec48add679eb1034839d570692cb05d32046f871cd72527b50f0e2010c7cf7e",
@@ -40,7 +82,7 @@
     "src/SocketSessionGate.h": "02a3e7e95e5154d67727756cbf1f81ced514b24955f668abc79e918d09694001",
     "src/SocketTransportBuffers.h": "61b8b900f97fffcf2b3657e7cc29fbf7240b2de6b589918b7ded515a5c069885",
     "src/SocketUpdateQuiescence.h": "4d2ef4cafe5291f643949bd07c098f7008c6f39583f96d1ca1b31e099036004c",
-    "src/Version.h": "e5374e069caa2fe83750efe5ee3dd7c5ed3e07ba060fa4328c3585aa810b0c94",
+    "src/Version.h": "e26f03cd2f9e4032cc85e015050e2b62e4e53ddfda8ec1f23dd21a9fa48a2136",
     "src/main.cpp": "64602167af1a971a9739605724f3c1f9c9e9fd2047b95704a88580ee3543729b",
     "src/xmake.lua": "3c3b3739d4a46c74fdda5330c8148c2c259b12103d8f18eaa2a6956af1c4a691",
     "tests/asio_owner_loopback.cpp": "095b266e5946de1967e2f231290ab954c8e5e53b2f659c8ea59053a7a070efa4",
@@ -56,27 +98,7 @@
     "tests/xmake.lua": "f7ff53410a8a92b5b7587478108b3d75793ef8ab236ac76e04651d4230181275",
     "vendors/xmake.lua": "b8b01b5ca0d97aee0e8cb2859a16116bfd2371eb4965ab9c3f1ed021dd502680",
     "xmake-requires.lock": "e377529fcf62f3e33e7d9e22c051d9a215b081f8aa0b0ab49ebc2866ed40284c",
-    "xmake.lua": "f873552c00c7f1e3a9058bd6801292e4e15bd563924ec72af9b32c493af1804d"
+    "xmake.lua": "f8c6b933056e402691b10c27a9cd90c991c5cc871a8153a5a22519d7bedabeb2"
   },
-  "kind": "source",
-  "product": "DeepBide-RedSocket",
-  "release_channel": "stable",
-  "runtime_build_id": "0.5.2-rc.3",
-  "runtime_versions": {
-    "CET": "1.38.1",
-    "Cyberpunk 2077": "2.5 / 3.0.88.46235",
-    "RED4ext": "1.31.1",
-    "platform": "Windows x64",
-    "redscript": "0.5.32"
-  },
-  "source_runtime_mapping": {
-    "scripts/cet/RedSocket.lua": "bin/x64/plugins/cyber_engine_tweaks/mods/RedSocket/RedSocket.lua",
-    "scripts/cet/init.lua": "bin/x64/plugins/cyber_engine_tweaks/mods/RedSocket/init.lua",
-    "scripts/redscript/RedSocket.reds": "r6/scripts/RedSocket.reds"
-  },
-  "source_tree_sha256": "61de6bba44eb0e7c7f04256429cd0695009b4db74a17fca63e10fc3749b570bc",
-  "tested_dll_sha256": "40c76ec43cf56f16ca40d7441e8bdd108d1794b4d52cca00110b57328ec9a245",
-  "upstream": "055420a7317cb6e318251ed168eefad10fb1ea5b",
-  "validation": "SCOPED_PHYSICAL_TRANSPORT_AND_GAMEPLAY_PAIRING_2026_11_26",
-  "version": "0.5.2"
+  "version": "0.5.3-rc.1"
 }
