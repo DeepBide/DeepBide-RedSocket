@@ -1,0 +1,86 @@
+name: Nexus Mods
+run-name: Nexus ${{ github.event_name == 'release' && 'publish' || inputs.mode || 'verify' }} · ${{ github.event.release.tag_name || github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Check public assets, inspect Nexus versions, or publish the reviewed ZIP
+        options: [verify, inspect, publish]
+        default: verify
+        required: true
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-uploads
+  cancel-in-progress: false
+
+jobs:
+  nexus:
+    if: >-
+      github.repository == 'DeepBide/DeepBide-RedSocket' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'release' && !github.event.release.prerelease &&
+        !github.event.release.draft && vars.NEXUS_AUTO_PUBLISH == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODE: ${{ github.event_name == 'release' && 'publish' || inputs.mode || 'verify' }}
+    steps:
+      - name: Load reviewed publication settings
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'release' && 'main' || github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/nexus
+
+      - name: Verify the stable release, ZIP contents and public Nexus page
+        id: package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I .github/nexus/test_check.py > /dev/null
+          python3 -I .github/nexus/check.py prepare
+
+      - name: Resolve the primary file and reconcile versions
+        if: env.MODE != 'verify'
+        id: nexus
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: python3 -I .github/nexus/check.py inspect
+
+      - name: Publish one new version without archiving the previous one
+        if: >-
+          env.MODE == 'publish' && steps.nexus.outputs.file_id != '' &&
+          (github.event_name == 'workflow_dispatch' ||
+           github.event.release.tag_name == format('v{0}', steps.package.outputs.version))
+        id: upload
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          mod_id: ${{ steps.package.outputs.mod_id }}
+          file_id: ${{ steps.nexus.outputs.file_id }}
+          filename: ${{ steps.package.outputs.filename }}
+          version: ${{ steps.package.outputs.version }}
+          display_name: ${{ steps.package.outputs.display_name }}
+          description: ${{ steps.package.outputs.description }}
+          changelog: ${{ steps.package.outputs.changelog }}
+          category: main
+          archive_existing_version: 'false'
+          update_mod_version: 'true'
+          primary_mod_manager_download: 'true'
+          allow_mod_manager_download: 'true'
+          show_requirements_pop_up: 'true'
+
+      - name: Reconcile the upload and previous download
+        if: always() && (steps.upload.outcome == 'success' || steps.upload.outcome == 'failure')
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+          VERSION_ID: ${{ steps.upload.outputs.version_id }}
+          FILE_ID: ${{ steps.nexus.outputs.file_id }}
+        run: python3 -I .github/nexus/check.py receipt

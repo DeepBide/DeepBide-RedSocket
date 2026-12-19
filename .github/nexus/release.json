@@ -1,0 +1,12 @@
+{
+  "product": "DeepBide-RedSocket",
+  "page": "39980",
+  "mod_id": "14315126037548",
+  "previous": "0.5.2",
+  "previous_id": "14315126182831",
+  "version": "0.5.3",
+  "sha256": "89ebad1e2ecefd2d7b1d8def5ec2df12a6870a69e904699c52ecd91da8e6d6e2",
+  "bytes": 230841,
+  "description": "Cyberpunk 2077 2.51 (Windows x64). Requires RED4ext 1.32.1, CET 1.39.2 and redscript 0.5.32. The log shows build 0.5.3-rc.2 and the CET API reports 0.5.2-rc.3. For game version 2.5 keep RedSocket 0.5.2.",
+  "changelog": "Updated the native SDK build for Cyberpunk 2077 2.51 and official dependencies. Retained the DLL and three bridges tested in two attended GOG sessions. Local transport and normal plugin shutdown verified. Clients must handle early connection failures and missed acknowledgements."
+}
