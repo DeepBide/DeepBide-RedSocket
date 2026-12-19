@@ -37,3 +37,13 @@ The workflow rejects reruns of publication and duplicate target versions.
 
 [Official upload action](https://github.com/Nexus-Mods/upload-action) ·
 [Nexus API keys](https://www.nexusmods.com/settings/api-keys)
+
+## Companion source and public description
+
+After the runtime has cleared scanning, check the exact primary ID and previous source
+record in `source.json`. Review the original description hash and the BBCode replacements.
+Use **Nexus source and description** on main. The default `inspect` operation reads all
+version records. Use `both` for the reviewed source and description, or `source` and
+`page` independently. Only the description field is patched. No mod manager installation
+is offered for the separate source archive. A pending scan may delay public visibility.
+On an interruption inspect the records and the public text before proceeding.

@@ -1,0 +1,45 @@
+{
+  "source_file": "8480442",
+  "previous_source_id": "14315126182832",
+  "mod_file": "8480430",
+  "sha256": "997ab9fafbe4e0546f644e59e2adc65d4d57bf2db5d30e601f9cfc456e4c2b79",
+  "bytes": 79652,
+  "page_sha256": "838cc23d82967d94180fbb6b4d0dda898a9a210636d95e555c922ffa289f7366",
+  "description": "Source, build instructions, tests and licenses for DeepBide-RedSocket 0.5.3 on Cyberpunk 2077 2.51. For installation use the separate mod ZIP containing the DLL.",
+  "runtime_id": "14315126190883",
+  "version": "0.5.3",
+  "replacements": [
+    [
+      "version 2.5, Windows x64.",
+      "version 2.51, Windows x64 (GOG)."
+    ],
+    [
+      "1.38.1.",
+      "1.39.2."
+    ],
+    [
+      "1.31.1.",
+      "1.32.1."
+    ],
+    [
+      "compatibility validation for Cyberpunk 2077 2.5.",
+      "compatibility testing on Cyberpunk 2077 2.51."
+    ],
+    [
+      "[heading]Main features[/heading]",
+      "[heading]Version 0.5.3 for Cyberpunk 2077 2.51[/heading]\nThe Windows x64 release uses the DLL and three bridges tested on GOG. The startup log retains the tested 0.5.3-rc.2 identity and the CET wrapper still identifies its API as 0.5.2-rc.3. These identifiers are expected.\nFor Cyberpunk 2077 2.5 keep [url=https://github.com/DeepBide/DeepBide-RedSocket/releases/tag/v0.5.2]RedSocket 0.5.2 and its matching dependencies[/url].\n[heading]Main features[/heading]"
+    ],
+    [
+      "This release has undergone automated testing, source review and attended in-game validation, including independent client connections, controlled disconnection and reconnection, ordinary game reload and normal shutdown.",
+      "Two attended 2.51 sessions confirmed local traffic, plugin cleanup and normal shutdown. Clients must handle early connection failures, reconnects and missed acknowledgements. The source package includes offline tests."
+    ],
+    [
+      "/blob/v0.5.2/",
+      "/blob/v0.5.3/"
+    ],
+    [
+      "Promotional artwork and portions of the documentation, were also created with generative AI assistance.",
+      "OpenAI tools also assisted with the promotional artwork, documentation, release packaging, evidence review and this page."
+    ]
+  ]
+}

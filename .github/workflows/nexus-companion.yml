@@ -1,0 +1,83 @@
+name: Nexus source and description
+run-name: Nexus ${{ inputs.mode }} · ${{ github.ref_name }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Review inventory or update the companion files for the verified primary release
+        options: [inspect, source, page, both]
+        default: inspect
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-uploads
+  cancel-in-progress: false
+
+jobs:
+  companion:
+    if: github.repository == 'DeepBide/DeepBide-RedSocket' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Read the approved plan
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/nexus
+
+      - name: Read release inventory
+        if: inputs.mode == 'inspect'
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: python3 .github/nexus/companion.py inspect
+
+      - name: Check both archives and the original page
+        if: inputs.mode == 'both'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 .github/nexus/check.py prepare
+          python3 .github/nexus/companion.py preview
+
+      - name: Resolve the separately published source archive
+        if: inputs.mode == 'source' || inputs.mode == 'both'
+        id: source
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: python3 .github/nexus/companion.py source
+
+      - name: Upload source only
+        if: steps.source.outputs.file_id != ''
+        id: upload
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ steps.source.outputs.file_id }}
+          filename: ${{ steps.source.outputs.filename }}
+          version: ${{ steps.source.outputs.version }}
+          display_name: ${{ steps.source.outputs.display_name }}
+          description: ${{ steps.source.outputs.description }}
+          category: main
+          archive_existing_version: 'false'
+          update_mod_version: 'false'
+          primary_mod_manager_download: 'false'
+          allow_mod_manager_download: 'false'
+          show_requirements_pop_up: 'false'
+
+      - name: Check source receipt
+        if: always() && (steps.upload.outcome == 'success' || steps.upload.outcome == 'failure')
+        env:
+          VERSION_ID: ${{ steps.upload.outputs.version_id }}
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: python3 .github/nexus/companion.py receipt
+
+      - name: Apply reviewed BBCode changes to the matching page
+        if: inputs.mode == 'page' || (inputs.mode == 'both' && steps.upload.outcome == 'success')
+        env:
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: python3 .github/nexus/companion.py page
