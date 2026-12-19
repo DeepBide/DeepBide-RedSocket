@@ -1,5 +1,15 @@
 # DeepBide-RedSocket changelog
 
+## 0.5.3 - 2026-12-19
+
+- Support Cyberpunk 2077 2.51 with official RED4ext 1.32.1, CET 1.39.2 and redscript 0.5.32.
+- Ship the tested 0.5.3-rc.2 DLL and unchanged CET and redscript bridges. No API change.
+- Verify local transport and normal exit in two attended sessions. See [release notes](RELEASE.md).
+
+## 0.5.3-rc.2 - 2026-12-19 (build)
+
+- Rebuild using the CET 1.39.2 SDK revision. Offline tests only. See CP251-CANDIDATE.md.
+
 ## 0.5.3-rc.1 — 2026-12-12 (experimental prerelease)
 
 - Update the native SDK and executable compatibility to Cyberpunk 2.51; retain transport and bridges.

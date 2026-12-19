@@ -14,7 +14,7 @@ a claim of affiliation, endorsement, or ownership of third-party code.
 | Component and official source | Exact pin and use | License / notice |
 | --- | --- | --- |
 | [RedSocket](https://github.com/rayshader/cp2077-red-socket) | 055420a7317cb6e318251ed168eefad10fb1ea5b; original implementation and API | MIT; Louis Poirier; LICENSE |
-| [RED4ext.SDK (CET fork)](https://github.com/maximegmd/RED4ext.SDK) | 6eea4418c3635524258d856b11399110359c1105; headers/native bindings for CP2.51 candidate | MIT; Octavian Dima; licenses/RED4ext.SDK-LICENSE.md |
+| [RED4ext.SDK (CET fork)](https://github.com/maximegmd/RED4ext.SDK) | bbfb4d09a8255da54909c3d8c544e34e5901bc6b; headers/native bindings for CP2.51 | MIT; Octavian Dima; licenses/RED4ext.SDK-LICENSE.md |
 | SDK's D3D12 Memory Allocator | SDK's vendored header at the above pin; retain upstream notice conservatively | MIT; Advanced Micro Devices, Inc.; licenses/RED4ext.SDK-THIRD_PARTY_LICENSES.md |
 | [RedLib](https://github.com/psiberx/cp2077-red-lib) | 3fd71fee06834e748ea593166fb179c9c1b9191b; native helper headers | MIT; Pavel Siberx; licenses/RedLib-LICENSE |
 | [nameof](https://github.com/Neargye/nameof) | RedLib's vendored header at the above pin | MIT; Daniil Goncharov; licenses/nameof-LICENSE |
@@ -36,8 +36,8 @@ We thank the teams behind [RED4ext](https://github.com/WopsS/RED4ext),
 [Cyber Engine Tweaks](https://github.com/maximegmd/CyberEngineTweaks) and
 [redscript](https://github.com/jac3km4/redscript). These are external
 projects, not distributed in our archives. Consult their respective official
-release notes and licenses. The exact tested pairing is RED4ext 1.31.1,
-Cyber Engine Tweaks 1.38.1 and redscript 0.5.32; see RELEASE.md. A compatible
+release notes and licenses. The exact tested pairing is RED4ext 1.32.1,
+Cyber Engine Tweaks 1.39.2 and redscript 0.5.32; see RELEASE.md. A compatible
 Microsoft Visual C++ v14 x64 Redistributable is also required separately. The game itself and its content
 remain the property of their respective rights holders.
 

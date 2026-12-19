@@ -1,6 +1,6 @@
 # Build DeepBide-RedSocket in an isolated directory
 
-This builds the 0.5.3-rc.1 CP2.51 development candidate. The transport code is retained from the 0.5.2 stable distribution; native startup, transport and shutdown were validated in one scoped 2.51 session. Windows x64,
+The 0.5.3 distribution preserves the tested 0.5.3-rc.2 build identity for Cyberpunk 2077 2.51. Windows x64,
 Visual Studio 2022 C++ tools, xmake 3.1.2, Git and an independent output
 directory are needed. No installer hooks or game files are used.
 
@@ -13,7 +13,7 @@ Run from the root of the standalone source tree:
 
 ```powershell
 git clone https://github.com/maximegmd/RED4ext.SDK.git vendors/RED4ext.SDK
-git -C vendors/RED4ext.SDK checkout --detach 6eea4418c3635524258d856b11399110359c1105
+git -C vendors/RED4ext.SDK checkout --detach bbfb4d09a8255da54909c3d8c544e34e5901bc6b
 git clone https://github.com/psiberx/cp2077-red-lib.git vendors/RedLib
 git -C vendors/RedLib checkout --detach 3fd71fee06834e748ea593166fb179c9c1b9191b
 git -C vendors/RED4ext.SDK rev-parse HEAD
@@ -60,10 +60,4 @@ Run it also with --external-unload for the barrier-controlled lifecycle test.
 The fault-injection hooks exist only in the dedicated test target.
 No test proves actual loader callback affinity or safe in-game unload.
 
-Historical 0.5.2 parent build evidence (not the new candidate): the packaged DLL was built with MSVC 19.44.35229.0 (toolset 14.44.35207),
-xmake 3.1.2, Windows x64 release, running diagnostics disabled, from the
-exact source inputs represented by build_input_sha256 in the release
-manifest. The pinned installed Asio headers (630 files) matched the
-upstream Git blobs byte for byte. The published documentation was updated
-after that build; no executable source or bridge changed. The reviewed DLL
-was not recompiled for packaging. See RELEASE.md for physical evidence.
+See [RELEASE.md](RELEASE.md) for the tested build, installation and limitations.
